@@ -208,7 +208,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .slide-flow { margin: 0; padding: 0; list-style: none; border-left: 1px solid #a7b8fc; }
     .slide-flow li { position: relative; padding: .61em 0 .61em 13px; font-size: clamp(.76rem, 1.35vw, 1.13rem); font-weight: 720; }
     .slide-flow li::before { position: absolute; inset: 50% auto auto -3.5px; width: 6px; height: 6px; border-radius: 50%; background: #fff; content: ""; }
-    figcaption { margin-top: 11px; color: var(--muted); font-size: .84rem; font-weight: 650; }
 
     .guide {
       display: grid;
@@ -536,7 +535,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <li>Публікація</li>
           </ol>
         </div>
-        <figcaption>Приклад слайда для демо</figcaption>
       </figure>
     </section>
 
@@ -597,7 +595,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="step-title">Імпортуйте слайди</span>
               <span class="step-description">У Figma Design відкрийте плагін <strong>HTML to Figma</strong>, вставте код у поле <strong>HTML Source</strong> і натисніть <strong>Import to Figma</strong>.</span>
             </summary>
-            <div class="scene scene-import" role="img" aria-label="Плагін HTML to Figma імпортує три слайди на полотно Figma">
+            <div class="scene scene-import" role="img" aria-label="Плагін HTML to Figma імпортує слайди на полотно Figma">
               <div class="sketch-window">
                 <div class="sketch-bar"><span class="sketch-dot"></span>Figma Design</div>
                 <div class="design-body">
@@ -627,7 +625,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="step-title">Презентація готова</span>
               <span class="step-description">За потреби відредагуйте слайд у Figma або попросіть переробити його в тому самому чаті й імпортуйте оновлений HTML.</span>
             </summary>
-            <div class="scene scene-complete" role="img" aria-label="Готова презентація з трьох редагованих слайдів у Figma">
+            <div class="scene scene-complete" role="img" aria-label="Готова презентація з редагованих слайдів у Figma">
               <div class="sketch-window">
                 <div class="sketch-bar"><span class="sketch-dot"></span>Figma Design</div>
                 <div class="design-body">
@@ -655,12 +653,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <aside class="brief" aria-labelledby="brief-title">
         <h3 id="brief-title">Бриф для демо</h3>
         <div id="brief-text">
-          <p>Зроби три слайди українською на тему «Як створюють книжку». Стиль світлий і лаконічний.</p>
+          <p>Зроби чотири слайди українською для студентів видавничих спеціальностей. Тема презентації «Як створюють книжку».</p>
+          <p>Оформи презентацію як серію сучасних журнальних розворотів. Використай паперовий фон #F3EEE4, чорнильний текст #1C2330 і кобальт #2546BF для графіки й акцентів. Заголовки Georgia Bold, основний текст Arial. На змістових слайдах заголовок починається в одній точці, а кожен слайд має один головний візуальний акцент.</p>
           <ol>
-            <li><strong>Друк.</strong> Знайди фото друкарської машини з прямим посиланням на зображення та вкажи джерело.</li>
-            <li><strong>Обкладинка.</strong> Залиш рамку з підписом «Фото обкладинки», щоб я міг вставити власне фото.</li>
-            <li><strong>Етапи видання.</strong> Зроби векторну схему з трьох етапів. Рукопис, редагування, публікація. Підписи мають редагуватися у Figma.</li>
+            <li><strong>Титульний слайд.</strong> Великий заголовок у два рядки «Як створюють / книжку» й підзаголовок «Від авторського тексту до друкованого примірника». Праворуч намалюй одну велику книжку з кобальтовою обкладинкою, корінцем і видимим зрізом сторінок.</li>
+            <li><strong>Друк.</strong> Праворуч розмісти велике реальне фото друкарської машини. Знайди пряме посилання на фото й додай кредит під зображенням. Ліворуч трьома короткими тезами покажи, як перевіряють макет, друкують аркуші та збирають книжковий блок.</li>
+            <li><strong>Обкладинка.</strong> Покажи обкладинку умовної книжки «Між рядками» з назвою, місцем для імені автора та корінцем. Інтегруй у неї окрему редаговану рамку «Фото обкладинки», куди я вставлю своє зображення. Поруч коротко поясни, що назва задає тему, ім’я називає автора, а ілюстрація передає настрій.</li>
+            <li><strong>Від рукопису до книжки.</strong> Намалюй один векторний маршрут зліва направо. Той самий фрагмент тексту з’являється спершу на аркуші рукопису, потім на коректурі з кобальтовими правками, а наприкінці на сторінці розгорнутої книжки. З’єднай три різні силуети тонкими стрілками, вирівняй редаговані підписи й залиш рівні поля з боків.</li>
           </ol>
+          <p>Формат 1920 × 1080. Внутрішні поля 72 px з боків і 64 px зверху та знизу. Титульний слайд без номера. На трьох змістових слайдах відведи окремий нижній рядок під 02 / 04, 03 / 04 і 04 / 04 праворуч. Перевір, що ілюстрації, стрілки, підписи й футер вміщаються у фрейм.</p>
         </div>
         <div class="brief-actions">
           <button class="copy" type="button" aria-label="Скопіювати бриф" hidden>
@@ -688,11 +689,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       copyButton.hidden = false;
       copyButton.addEventListener('click', async () => {
         try {
-          const introduction = briefText.querySelector('p').textContent.trim();
-          const slides = Array.from(briefText.querySelectorAll('li'), (item, index) =>
-            `${index + 1}. ${item.textContent.trim()}`
-          );
-          await navigator.clipboard.writeText([introduction, '', ...slides].join('\n'));
+          const sections = Array.from(briefText.children, section => {
+            if (section.tagName !== 'OL') return section.textContent.trim();
+            return Array.from(section.children, (item, index) =>
+              `${index + 1}. ${item.textContent.trim()}`
+            ).join('\n');
+          });
+          await navigator.clipboard.writeText(sections.join('\n\n'));
           clearTimeout(copyFeedbackTimer);
           copyStatus.removeAttribute('data-error');
           copyButton.setAttribute('data-copied', '');
