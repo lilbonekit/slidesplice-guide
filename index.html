@@ -155,23 +155,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       padding-block: clamp(51px, 7vw, 104px) 58px;
     }
 
+    .hero-copy { container-type: inline-size; }
     h1 {
-      font-size: clamp(2.72rem, 5.8vw, 5.45rem);
-      line-height: .98;
+      font-size: clamp(1.75rem, 4.6vw, 4.6rem);
+      font-size: clamp(1.75rem, 12.4cqw, 4.6rem);
+      line-height: 1.02;
       font-weight: 800;
       letter-spacing: -.058em;
-      text-wrap: balance;
     }
-    .keep-together { white-space: nowrap; }
+    .headline-figma { display: flex; align-items: center; gap: .23em; }
+    .figma-mark {
+      flex: none;
+      width: .76em;
+      height: .76em;
+      border: 1px solid var(--line);
+      border-radius: .17em;
+      background: #fff;
+    }
     .hero p { max-width: 37ch; margin-top: 24px; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.13rem); line-height: 1.65; }
 
     .example-slide {
       position: relative;
       display: grid;
-      grid-template-columns: 1.14fr .82fr;
+      container-type: inline-size;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, .82fr);
       align-items: center;
       gap: 9%;
-      min-height: 195px;
+      width: 100%;
       aspect-ratio: 16 / 9;
       padding: 8%;
       overflow: hidden;
@@ -188,7 +198,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       clip-path: polygon(74% 0, 100% 0, 100% 100%, 54% 100%);
       content: "";
     }
-    .slide-title { font-size: clamp(1.3rem, 3.05vw, 2.85rem); line-height: 1.02; font-weight: 800; letter-spacing: -.063em; }
+    .slide-title {
+      font-size: clamp(1rem, 2.45vw, 2.45rem);
+      font-size: clamp(1rem, 6.65cqw, 2.45rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -.055em;
+    }
     .slide-flow { margin: 0; padding: 0; list-style: none; border-left: 1px solid #a7b8fc; }
     .slide-flow li { position: relative; padding: .61em 0 .61em 13px; font-size: clamp(.76rem, 1.35vw, 1.13rem); font-weight: 720; }
     .slide-flow li::before { position: absolute; inset: 50% auto auto -3.5px; width: 6px; height: 6px; border-radius: 50%; background: #fff; content: ""; }
@@ -277,6 +293,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font-weight: 700;
       line-height: 1.25;
     }
+    .scene-compose {
+      grid-template-columns: auto 16px minmax(0, 306px);
+      justify-content: center;
+      gap: 9px;
+    }
+    .scene-compose .sketch-window { justify-self: start; }
+    .prompt-file {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border: 1px solid #91a4e4;
+      border-radius: 7px;
+      background: #fbfcff;
+      color: var(--blue);
+    }
+    .prompt-file code { font-size: .68rem; }
+    .file-icon { width: 21px; height: 21px; }
+    .paste-arrow { width: 16px; height: 16px; color: var(--blue); }
 
     .sketch-window {
       width: min(100%, 306px);
@@ -307,32 +342,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .sketch-dot::before { left: -5px; }
     .sketch-dot::after { left: 5px; }
     .chat-body { display: grid; align-content: center; gap: 6px; min-height: 116px; padding: 8px 11px; }
+    .scene-compose .chat-body { min-height: 86px; padding: 8px; }
     .chat-composer {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 20px;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 7px;
+      padding: 7px 8px;
       border: 1px solid #aebded;
       border-radius: 6px;
       font-weight: 750;
     }
-    .chat-draft { display: grid; gap: 3px; }
-    .chat-compose-body { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+    .composer-prompt { display: block; padding-bottom: 4px; border-bottom: 1px solid #d5ddf4; }
+    .chat-compose-body { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding-top: 4px; }
     .composer-key { color: var(--blue); font-family: ui-monospace, monospace; font-size: .69rem; }
-    .send-icon { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 5px; background: var(--blue); color: white; }
-    .prompt-card {
-      justify-self: start;
-      margin: 0 0 2px 12px;
-      padding: 6px 8px;
-      border: 1px solid #a3b4f0;
-      border-radius: 4px;
-      background: #dfe8ff;
-      box-shadow: 2px 2px #b9c8f2;
-      opacity: 0;
-      transform: rotate(-3deg);
-    }
     .chat-bubble { justify-self: end; max-width: 89%; padding: 6px 9px; border-radius: 8px 8px 2px 8px; background: #dce6ff; }
     .code-bubble { justify-self: start; padding: 7px 10px; border-radius: 3px 8px 8px; background: #222f66; color: #f4f6ff; }
     .code-bubble code { font: 600 .68rem/1.45 ui-monospace, monospace; }
@@ -394,9 +413,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .scene { margin-left: 0; padding-inline: 10px; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      details[open] .prompt-card { animation: prompt-paste 1.08s .18s ease-in-out both; }
-      details[open] .chat-draft { animation: scene-fade .34s .9s ease-out both; }
-      details[open] .pasted-brief { animation: scene-fade .34s 1.2s ease-out both; }
+      details[open] .composer-prompt { animation: scene-fade .38s .18s var(--scene-ease) both; }
+      details[open] .chat-compose-body { animation: scene-fade .4s .5s var(--scene-ease) both; }
       details[open] .chat-bubble { animation: scene-rise .4s .18s var(--scene-ease) both; }
       details[open] .code-bubble { animation: scene-rise .45s .57s var(--scene-ease) both; }
       details[open] .import-popover { animation: plugin-import 1.28s .16s ease-in-out both; }
@@ -415,12 +433,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes prompt-paste {
-      0% { opacity: 0; transform: translateY(-5px) rotate(-4deg); }
-      30%, 46% { opacity: 1; transform: translateY(0) rotate(-3deg); }
-      74% { opacity: .85; }
-      100% { opacity: 0; transform: translate(-6px, 22px) rotate(0) scale(.94); }
-    }
     @keyframes plugin-import {
       0% { opacity: 0; transform: translateY(7px) scale(.98); }
       28%, 67% { opacity: 1; transform: translateY(0) scale(1); }
@@ -437,10 +449,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .brief p, .brief ol { margin-top: 6px; font-size: .95rem; line-height: 1.6; }
     .brief ol { margin-bottom: 0; padding-inline-start: 1.28rem; }
     .brief li + li { margin-top: 4px; }
-    .brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-    .copy { margin-top: 11px; padding: 0 0 2px; border: 0; border-bottom: 1px solid currentColor; color: var(--blue); background: transparent; font-size: .875rem; font-weight: 800; cursor: pointer; }
-    .copy:hover { color: var(--ink); }
-    .copy-status { align-self: end; color: var(--muted); font-size: .875rem; }
+    .brief-actions { position: relative; margin-top: 12px; }
+    .copy {
+      align-items: center;
+      grid-template-columns: 18px auto;
+      gap: 8px;
+      min-height: 42px;
+      padding: 7px 11px;
+      border: 1px solid #aebded;
+      border-radius: 7px;
+      color: var(--blue);
+      background: #fbfcff;
+      font-size: .875rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .copy:not([hidden]) { display: inline-grid; }
+    .copy:hover { border-color: var(--blue); }
+    .copy[data-copied] { color: #156344; border-color: #8fbaaa; }
+    .copy-icon { display: grid; width: 18px; height: 18px; }
+    .copy-icon svg { width: 100%; height: 100%; }
+    .copy-label { display: grid; }
+    .copy-icon > *, .copy-label > * { grid-area: 1 / 1; }
+    .copy-success, .copy[data-copied] .copy-idle { visibility: hidden; }
+    .copy[data-copied] .copy-success { visibility: visible; }
+    .copy-status { display: block; margin-top: 6px; color: var(--muted); font-size: .875rem; }
+    .copy-status:not([data-error]) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
 
     @media (max-width: 900px) {
       .wrap { width: calc(100% - 54px); }
@@ -451,10 +491,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .wrap { width: calc(100% - 40px); }
       .masthead { min-height: 62px; }
       .wordmark { font-size: 1.1rem; }
-      .hero { grid-template-columns: 1fr; gap: 31px; padding-block: 41px 34px; }
-      h1 { max-width: 12ch; font-size: clamp(2.82rem, 10.45vw, 4.75rem); }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 31px; padding-block: 41px 34px; }
       .hero p { margin-top: 15px; }
-      .slide-title { font-size: clamp(1.4rem, 5.5vw, 2.55rem); }
       .slide-flow li { font-size: clamp(.8rem, 2.7vw, 1rem); }
       .guide { grid-template-columns: 1fr; grid-template-rows: none; padding-block: 25px 32px; }
       .steps, .brief { grid-column: 1; grid-row: auto; }
@@ -474,21 +512,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   <main class="wrap">
     <section class="hero" aria-labelledby="title">
-      <div>
-        <h1 id="title">Слайди з брифу <span class="keep-together">у Figma</span></h1>
+      <div class="hero-copy">
+        <h1 id="title">Слайди з брифу
+          <span class="headline-figma">у Figma
+            <svg class="figma-mark" viewBox="232 260 560 760" aria-hidden="true">
+              <path d="M312 840C312 784.772 356.772 740 412 740H512V840C512 895.228 467.228 940 412 940C356.772 940 312 895.228 312 840Z" fill="#24CB71"/>
+              <path d="M512 340V540H612C667.228 540 712 495.228 712 440C712 384.772 667.228 340 612 340H512Z" fill="#FF7237"/>
+              <circle cx="611.167" cy="640" r="100" fill="#00B6FF"/>
+              <path d="M312 440C312 495.228 356.772 540 412 540H512V340H412C356.772 340 312 384.772 312 440Z" fill="#FF3737"/>
+              <path d="M312 640C312 695.228 356.772 740 412 740H512V540H412C356.772 540 312 584.772 312 640Z" fill="#874FFF"/>
+            </svg>
+          </span>
+        </h1>
         <p>Додайте бриф до промпту SlideSplice. Чат згенерує HTML, а плагін імпортує його у Figma як редаговані шари.</p>
       </div>
 
       <figure>
         <div class="example-slide">
-          <div class="slide-title">Як рукопис стає виданням</div>
+          <div class="slide-title">Як створюють<br>книжку</div>
           <ol class="slide-flow" role="list">
             <li>Рукопис</li>
             <li>Редагування</li>
             <li>Публікація</li>
           </ol>
         </div>
-        <figcaption>Приклад оформлення слайда</figcaption>
+        <figcaption>Приклад слайда для демо</figcaption>
       </figure>
     </section>
 
@@ -507,16 +555,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="step-description">Скопіюйте весь <strong>prompt.txt</strong> з репозиторію SlideSplice у поле повідомлення в чаті. У кінці промпту, в секції <strong>INPUT</strong>, замініть <code>{{USER_INPUT}}</code> на бриф для демо.</span>
             </summary>
             <div class="scene scene-compose" role="img" aria-label="Промпт вставляється в чат, а бриф додається в його секцію INPUT">
+              <div class="prompt-file">
+                <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7l5 5v13H6zM13 3v5h5M9 12h6m-6 4h6"/></svg>
+                <code>prompt.txt</code>
+              </div>
+              <svg class="paste-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
               <div class="sketch-window">
                 <div class="sketch-bar"><span class="sketch-dot"></span>Чат з AI</div>
                 <div class="chat-body">
-                  <span class="prompt-card">prompt.txt</span>
                   <div class="chat-composer">
-                    <div class="chat-draft">
-                      <span>Промпт SlideSplice</span>
-                      <div class="chat-compose-body"><span class="composer-key">INPUT</span><span class="pasted-brief">Як створюють книжку</span></div>
-                    </div>
-                    <span class="send-icon">↑</span>
+                    <span class="composer-prompt">Промпт SlideSplice</span>
+                    <div class="chat-compose-body"><span class="composer-key">INPUT</span><span>Як створюють книжку</span></div>
                   </div>
                 </div>
               </div>
@@ -614,7 +663,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </ol>
         </div>
         <div class="brief-actions">
-          <button class="copy" type="button" hidden>Скопіювати бриф</button>
+          <button class="copy" type="button" aria-label="Скопіювати бриф" hidden>
+            <span class="copy-icon" aria-hidden="true">
+              <svg class="copy-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              <svg class="copy-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+            </span>
+            <span class="copy-label" aria-hidden="true">
+              <span class="copy-idle">Скопіювати бриф</span>
+              <span class="copy-success">Скопійовано</span>
+            </span>
+          </button>
           <span class="copy-status" role="status"></span>
         </div>
       </aside>
@@ -624,6 +682,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const copyButton = document.querySelector('.copy');
     const briefText = document.querySelector('#brief-text');
     const copyStatus = document.querySelector('.copy-status');
+    let copyFeedbackTimer;
 
     if (navigator.clipboard) {
       copyButton.hidden = false;
@@ -634,8 +693,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             `${index + 1}. ${item.textContent.trim()}`
           );
           await navigator.clipboard.writeText([introduction, '', ...slides].join('\n'));
+          clearTimeout(copyFeedbackTimer);
+          copyStatus.removeAttribute('data-error');
+          copyButton.setAttribute('data-copied', '');
           copyStatus.textContent = 'Бриф скопійовано';
+          copyFeedbackTimer = setTimeout(() => {
+            copyButton.removeAttribute('data-copied');
+            copyStatus.textContent = '';
+          }, 2200);
         } catch {
+          clearTimeout(copyFeedbackTimer);
+          copyButton.removeAttribute('data-copied');
+          copyStatus.setAttribute('data-error', '');
           copyStatus.textContent = 'Виділіть і скопіюйте текст брифу.';
         }
       });
