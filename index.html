@@ -318,6 +318,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       border-radius: 6px;
       font-weight: 750;
     }
+    .chat-draft { display: grid; gap: 3px; }
     .chat-compose-body { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
     .composer-key { color: var(--blue); font-family: ui-monospace, monospace; font-size: .69rem; }
     .send-icon { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 5px; background: var(--blue); color: white; }
@@ -394,7 +395,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     @media (prefers-reduced-motion: no-preference) {
       details[open] .prompt-card { animation: prompt-paste 1.08s .18s ease-in-out both; }
-      details[open] .pasted-prompt { animation: scene-fade .34s .95s ease-out both; }
+      details[open] .chat-draft { animation: scene-fade .34s .9s ease-out both; }
+      details[open] .pasted-brief { animation: scene-fade .34s 1.2s ease-out both; }
       details[open] .chat-bubble { animation: scene-rise .4s .18s var(--scene-ease) both; }
       details[open] .code-bubble { animation: scene-rise .45s .57s var(--scene-ease) both; }
       details[open] .import-popover { animation: plugin-import 1.28s .16s ease-in-out both; }
@@ -474,7 +476,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title">Слайди з брифу <span class="keep-together">у Figma</span></h1>
-        <p>Розкажіть AI, про що має бути презентація. SlideSplice перенесе згенерований HTML у Figma як редаговані шари.</p>
+        <p>Додайте бриф до промпту SlideSplice. Чат згенерує HTML, а плагін імпортує його у Figma як редаговані шари.</p>
       </div>
 
       <figure>
@@ -501,16 +503,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <details name="slide-guide">
             <summary>
               <span class="step-number" aria-hidden="true">1</span>
-              <span class="step-title">Заповніть запит</span>
-              <span class="step-description">Скопіюйте запит для демо й додайте його в поле <strong>INPUT</strong> промпту SlideSplice.</span>
+              <span class="step-title">Скопіюйте промпт і додайте бриф</span>
+              <span class="step-description">Скопіюйте весь <strong>prompt.txt</strong> з репозиторію SlideSplice у поле повідомлення в чаті. У кінці промпту, в секції <strong>INPUT</strong>, замініть <code>{{USER_INPUT}}</code> на бриф для демо.</span>
             </summary>
-            <div class="scene scene-compose" role="img" aria-label="Запит вставляється в поле INPUT промпту в чаті">
+            <div class="scene scene-compose" role="img" aria-label="Промпт вставляється в чат, а бриф додається в його секцію INPUT">
               <div class="sketch-window">
                 <div class="sketch-bar"><span class="sketch-dot"></span>Чат з AI</div>
                 <div class="chat-body">
-                  <span class="prompt-card">3 слайди про створення книжки</span>
+                  <span class="prompt-card">prompt.txt</span>
                   <div class="chat-composer">
-                    <div class="chat-compose-body"><span class="composer-key">INPUT</span><span class="pasted-prompt">Як створюють книжку</span></div>
+                    <div class="chat-draft">
+                      <span>Промпт SlideSplice</span>
+                      <div class="chat-compose-body"><span class="composer-key">INPUT</span><span class="pasted-brief">Як створюють книжку</span></div>
+                    </div>
                     <span class="send-icon">↑</span>
                   </div>
                 </div>
@@ -522,14 +527,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <details name="slide-guide">
             <summary>
               <span class="step-number" aria-hidden="true">2</span>
-              <span class="step-title">Надішліть промпт і скопіюйте HTML</span>
-              <span class="step-description">Надішліть промпт SlideSplice із заповненим запитом. Скопіюйте з відповіді весь блок HTML.</span>
+              <span class="step-title">Надішліть повідомлення й скопіюйте HTML</span>
+              <span class="step-description">Надішліть промпт і бриф одним повідомленням. Скопіюйте весь блок HTML із відповіді чату.</span>
             </summary>
             <div class="scene scene-response" role="img" aria-label="Чат отримує промпт і повертає блок HTML">
               <div class="sketch-window">
                 <div class="sketch-bar"><span class="sketch-dot"></span>Чат з AI</div>
                 <div class="chat-body">
-                  <div class="chat-bubble">Промпт SlideSplice з запитом</div>
+                  <div class="chat-bubble">Промпт SlideSplice + бриф</div>
                   <div class="code-bubble"><code>&lt;!DOCTYPE html&gt;<br>&lt;html lang="uk"&gt; …</code></div>
                 </div>
               </div>
@@ -541,7 +546,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <summary>
               <span class="step-number" aria-hidden="true">3</span>
               <span class="step-title">Імпортуйте слайди</span>
-              <span class="step-description">У Figma Design відкрийте плагін <strong>HTML to Figma</strong>, вставте HTML і натисніть <strong>Import to Figma</strong>.</span>
+              <span class="step-description">У Figma Design відкрийте плагін <strong>HTML to Figma</strong>, вставте код у поле <strong>HTML Source</strong> і натисніть <strong>Import to Figma</strong>.</span>
             </summary>
             <div class="scene scene-import" role="img" aria-label="Плагін HTML to Figma імпортує три слайди на полотно Figma">
               <div class="sketch-window">
@@ -599,7 +604,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </ol>
 
       <aside class="brief" aria-labelledby="brief-title">
-        <h3 id="brief-title">Запит для демо</h3>
+        <h3 id="brief-title">Бриф для демо</h3>
         <div id="brief-text">
           <p>Зроби три слайди українською на тему «Як створюють книжку». Стиль світлий і лаконічний.</p>
           <ol>
@@ -609,7 +614,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </ol>
         </div>
         <div class="brief-actions">
-          <button class="copy" type="button" hidden>Скопіювати запит</button>
+          <button class="copy" type="button" hidden>Скопіювати бриф</button>
           <span class="copy-status" role="status"></span>
         </div>
       </aside>
@@ -617,21 +622,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </main>
   <script>
     const copyButton = document.querySelector('.copy');
-    const requestText = document.querySelector('#brief-text');
+    const briefText = document.querySelector('#brief-text');
     const copyStatus = document.querySelector('.copy-status');
 
     if (navigator.clipboard) {
       copyButton.hidden = false;
       copyButton.addEventListener('click', async () => {
         try {
-          const introduction = requestText.querySelector('p').textContent.trim();
-          const slides = Array.from(requestText.querySelectorAll('li'), (item, index) =>
+          const introduction = briefText.querySelector('p').textContent.trim();
+          const slides = Array.from(briefText.querySelectorAll('li'), (item, index) =>
             `${index + 1}. ${item.textContent.trim()}`
           );
           await navigator.clipboard.writeText([introduction, '', ...slides].join('\n'));
-          copyStatus.textContent = 'Запит скопійовано';
+          copyStatus.textContent = 'Бриф скопійовано';
         } catch {
-          copyStatus.textContent = 'Виділіть і скопіюйте текст запиту.';
+          copyStatus.textContent = 'Виділіть і скопіюйте текст брифу.';
         }
       });
     }
